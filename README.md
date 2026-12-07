@@ -1,6 +1,6 @@
 # KUON by Chef Tev
 
-A responsive Vite + React restaurant application with Tailwind CSS 4 and an Express API backed by SQLite. Node.js 24+ is required (uses built-in `node:sqlite`).
+A responsive Vite + React restaurant application with Tailwind CSS 4 and an Express API backed by PostgreSQL online and SQLite locally. Node.js 24+ is required (uses built-in `node:sqlite`).
 
 ## Run locally
 
@@ -44,4 +44,4 @@ This project is designed for a Node host with persistent disk. A static-only dep
 
 ## Render + Netlify deployment
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render uses the root Dockerfile, Node 24, a persistent disk, and `/api/health`. Netlify uses `netlify.toml` and the `API_ORIGIN` build variable to proxy API calls to Render. Keep the admin password only in Render Variables.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render Free uses the root Dockerfile, Node 24, and `/api/health`; Netlify provides persistent PostgreSQL within its free allowance. Netlify uses `netlify.toml` and the `API_ORIGIN` build variable to proxy API calls to Render. Keep the admin password only in Render Variables.

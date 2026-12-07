@@ -13,15 +13,15 @@ test('Netlify proxies API paths before falling back to the React app',()=>{
  }
 });
 
-test('Render-style file storage survives application restarts',()=>{
+test('local file storage survives application restarts',async()=>{
  const directory=mkdtempSync(join(tmpdir(),'kuon-persistence-'));
  let db;
  try{
-  ({db}=createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
+  ({db}=await createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
   db.prepare('INSERT INTO bookings VALUES (?,?)').run('PERSISTENT',JSON.stringify({id:'PERSISTENT',status:'confirmed'}));
   db.prepare('UPDATE items SET data=? WHERE id=?').run(JSON.stringify({id:'dish-1',name:'Updated seasonal dish',available:true}),'dish-1');
   db.close();db=null;
-  ({db}=createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
+  ({db}=await createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
   assert.equal(JSON.parse(db.prepare('SELECT data FROM bookings WHERE id=?').get('PERSISTENT').data).status,'confirmed');
   assert.equal(JSON.parse(db.prepare('SELECT data FROM items WHERE id=?').get('dish-1').data).name,'Updated seasonal dish');
  }finally{if(db)db.close();rmSync(directory,{recursive:true,force:true})}

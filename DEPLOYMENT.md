@@ -1,44 +1,35 @@
-# KUON: Render backend + Netlify frontend
+# KUON: free Render backend + Netlify frontend and PostgreSQL
 
-Deploy the `main` branch of https://github.com/Ronney-max/KUON to both services.
+## Architecture
 
-## 1. Render
+- Netlify Free hosts the Vite frontend and the persistent PostgreSQL database within its free allowance.
+- Render Free runs the Express API from the root Dockerfile. It has no paid disk and stores no application data on its temporary filesystem.
+- `DATABASE_URL` selects PostgreSQL. Local development without it uses the existing SQLite database in `data/`.
+- PostgreSQL schema changes are committed migrations in `netlify/database/migrations/`, applied through Netlify deployment.
 
-The root `render.yaml` is the complete backend Blueprint. It defines one Docker web service (`kuon-api`), the smallest paid compute plan (0.5 CPU / 512 MB), a 1 GB persistent disk at `/data`, and `/api/health` as its healthcheck. The root Dockerfile selects Node 24 and runs the API only.
+## Render
 
-1. In Render, create a new Blueprint from the GitHub repository, using `render.yaml`. Review Render's displayed compute and disk charges before applying.
-2. Enter `ADMIN_PASSWORD` privately when Render prompts. Use the password already configured locally. Never put it in Netlify, a `VITE_` variable, the Dockerfile or GitHub.
-3. The Blueprint sets `DB_PATH=/data/kuon.sqlite` and attaches the persistent disk. Only files under this mount survive redeployments. Keep one service instance: SQLite and in-memory admin sessions are designed for a single instance.
-4. Apply the Blueprint and wait for the web service to become healthy. Its generated public origin is shown in the Render dashboard. `<backend-origin>/api/health` must return `{"status":"ok"}`; the root URL returns API status too.
-5. Keep the actual backend origin for Netlify. No custom domain is required to launch.
+The `render.yaml` Blueprint selects the Free compute plan, one Docker instance in Frankfurt, and `/api/health` as the healthcheck. Supply `DATABASE_URL` and `ADMIN_PASSWORD` privately. The deployed service uses a Render secret file named `kuon.env` containing these values; the server loads `/etc/secrets/kuon.env` automatically. Local copies remain in ignored `.render/` files with restricted permissions.
 
-Existing local guest bookings are not automatically uploaded. New public bookings start in the deployed database. Back up the Render disk regularly. Admin sessions expire after eight hours and reset when the backend restarts. Staff still need to contact guests directly after changing booking status. The free Render web-service plan cannot attach the persistent disk required by this SQLite setup.
+The health endpoint reports application readiness without querying the database on every host probe, allowing the free database to sleep when there are no visitors. Bookings and menu changes remain in PostgreSQL when Render sleeps or restarts. Admin sessions expire after eight hours and reset on backend restarts.
 
-## 2. Netlify
+## Netlify
 
-The KUON Netlify project has already been created in the authorized account. Reuse its existing project ID from the ignored `.netlify/state.json`; do not create a duplicate.
+Reuse the existing project linked in the ignored `.netlify/state.json`; do not create a duplicate. Set `API_ORIGIN` to the actual Render HTTPS origin without `/api`. `netlify.toml` builds using `npm run build:netlify` and publishes `dist`. The build writes API proxy rules before the React fallback in `dist/_redirects`, so direct page links and refreshes work.
 
-1. Set `API_ORIGIN` in Netlify's build environment to the actual Render backend origin, without `/api`, a path or credentials. Example structure: `https://your-generated-backend.onrender.com`.
-2. The repository's `netlify.toml` sets Node 24, `npm run build:netlify`, and the `dist` publish directory. Build-time validation rejects a missing or invalid backend origin.
-3. Deploy. The build writes `dist/_redirects`: API proxy rules first, then the React page fallback. `/our-story`, `/menu`, `/wine-and-dine`, `/merchandise`, `/bookings`, and `/admin` support direct links and refreshes.
-4. Use the assigned Netlify HTTPS URL as the public website only after the deployed API and bookings have been checked.
+The `@netlify/database` dependency enables database provisioning and hosted migration processing. The backend connection string is read privately from the Netlify project database and supplied only to Render. Neither it nor the admin password is bundled into the frontend.
 
-The frontend calls `/api` on its own Netlify origin; Netlify forwards those requests to Render. No browser CORS configuration or frontend admin secret is needed. API responses use `Cache-Control: no-store`.
+The frontend calls its own `/api` paths, which Netlify proxies to Render. No browser CORS configuration is required.
 
-## Release verification
+## Free-tier limits
 
-- Open the Netlify URL and visit each page directly, then refresh it.
-- Check `<netlify-origin>/api/health` and `/api/items` return JSON, not the React HTML page.
-- Request a table and record the booking reference.
-- Sign in at `/admin`, find the booking, change its status, and add/edit/hide a menu item.
-- Restart the Render service and confirm menu changes and the booking remain saved; sign in again after the restart.
-- Check the menu, biography photo, animation and booking form on a phone.
+Render Free can sleep when idle, so the first menu, booking or admin request can be slow. Netlify Free has monthly credits, database compute and storage limits; exhausting the allowance can pause service. No paid plan, persistent Render disk or automatic upgrade is configured. This is an initial free launch, not a guarantee of unlimited hosting.
 
-Local checks:
+## Verification
 
 ```sh
 npm test
-API_ORIGIN=https://your-actual-render-origin.onrender.com npm run build:netlify
+API_ORIGIN=https://your-actual-backend.onrender.com npm run build:netlify
 ```
 
-`API_ORIGIN` is a public service address, not a credential. Build output and local account/session files are ignored by Git. Deployment providers must be connected or signed in before publishing to the user's accounts.
+Check the live frontend, direct page URLs, `/api/health`, menus, admin login and a booking request before announcing the site. Delete any test booking after verifying it. Local guest records are not automatically copied to the public database. Initial menu items and prices are samples; staff must contact guests directly to confirm bookings. No online payment or automatic email/SMS is configured.
