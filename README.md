@@ -1,0 +1,42 @@
+# KUON by Chef Tev
+
+A responsive Vite + React restaurant application with Tailwind CSS 4 and an Express API backed by SQLite. Node.js 24+ is required (uses built-in `node:sqlite`).
+
+## Run locally
+
+```sh
+npm install
+ADMIN_PASSWORD='replace-with-a-long-unique-password' npm run dev
+```
+
+Open http://localhost:5173. The API runs on port 3001. Visit `/admin` and sign in with your configured password. Without `ADMIN_PASSWORD`, admin login is disabled. To use an environment file: copy `.env.example` to `.env`, set the password, then run `npm run dev`. Both `dev` and `start` load `.env` automatically.
+
+## Production
+
+```sh
+npm run build
+ADMIN_PASSWORD='your-unique-password' npm start
+```
+
+Express serves both the compiled website and API on port 3001. Use HTTPS through your hosting provider/reverse proxy. Persist the `data/` directory across releases: it contains the SQLite database with menus and personal booking details. Back it up and restrict file access. Set `PORT` and `DB_PATH` if needed. Sessions last eight hours and are invalidated on backend restart. Single administrator access is configured through the environment; no default password is shipped.
+
+## Features
+
+- Responsive burgundy, gold and cream visual theme with the supplied KUON image at the top of every visitor page.
+- Independent Home, Our Story (`/our-story`), Menu (`/menu`), Wine & Dine (`/wine-and-dine`), Merchandise (`/merchandise`) and Bookings (`/bookings`) pages. Navigation supports browser history, direct links and page transitions.
+- Food categories, chef's specials, wine collection and merchandise column.
+- Admin creation, editing, hiding and deletion of food, wine and merchandise; custom categories, photo URLs and KSh prices.
+- Persisted booking requests with validation and admin confirmation/cancellation. Guests receive a reference. Staff must contact guests directly: no email/SMS service is configured.
+- Merchandise bag with quantity controls and booking enquiry handoff; no online payment or order fulfilment is configured.
+- Password-protected admin API, random expiring session tokens and login throttling.
+
+The seeded menu, wines, merchandise and prices are **sample content**. Replace them with real offerings before public launch. Food imagery uses remote Unsplash URLs and the fonts load from Google Fonts. Replace these with licensed local assets if offline operation is needed. No address, opening hours or contact information has been invented.
+
+## Verify
+
+```sh
+npm test
+npm run build
+```
+
+This project is designed for a Node host with persistent disk. A static-only deployment will not run the booking or admin backend.
