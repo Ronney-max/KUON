@@ -1,3 +1,5 @@
+import React from 'react';
+
 export default function StoryPage() {
   return (
     <article className="chef-story" id="story" aria-labelledby="chef-story-title">
