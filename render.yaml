@@ -14,7 +14,9 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATABASE_URL
+      - key: STORAGE_API_ORIGIN
+        value: https://kuon-by-chef-tev.netlify.app
+      - key: STORAGE_API_TOKEN
         sync: false
       - key: ADMIN_PASSWORD
         sync: false

@@ -26,3 +26,11 @@ test('local file storage survives application restarts',async()=>{
   assert.equal(JSON.parse(db.prepare('SELECT data FROM items WHERE id=?').get('dish-1').data).name,'Updated seasonal dish');
  }finally{if(db)db.close();rmSync(directory,{recursive:true,force:true})}
 });
+
+test('hosted storage rejects unauthorized requests before touching the database',async()=>{
+ const {createStorageHandler}=await import('../netlify/functions/kuon-storage.mjs');
+ const handler=createStorageHandler({token:'test-storage-key',database:()=>{throw new Error('Database must not be accessed')}});
+ assert.equal((await handler(new Request('https://example.test/storage'))).status,405);
+ assert.equal((await handler(new Request('https://example.test/storage',{method:'POST',body:'{"operation":"all","table":"bookings"}'}))).status,401);
+ assert.equal((await handler(new Request('https://example.test/storage',{method:'POST',headers:{Authorization:'Bearer test-storage-key'},body:'{"operation":"all","table":"arbitrary_table"}'}))).status,400);
+});

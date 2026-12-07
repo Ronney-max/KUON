@@ -4,12 +4,13 @@
 
 - Netlify Free hosts the Vite frontend and the persistent PostgreSQL database within its free allowance.
 - Render Free runs the Express API from the root Dockerfile. It has no paid disk and stores no application data on its temporary filesystem.
+- A private Netlify Function (`kuon-storage`) performs database reads and writes in the supported Netlify runtime. Render calls it with a random server-to-server key; browser requests cannot access storage without that key. The function validates operation and table names and uses parameterized SQL.
 - `DATABASE_URL` selects PostgreSQL. Local development without it uses the existing SQLite database in `data/`.
 - PostgreSQL schema changes are committed migrations in `netlify/database/migrations/`, applied through Netlify deployment.
 
 ## Render
 
-The `render.yaml` Blueprint selects the Free compute plan, one Docker instance in Frankfurt, and `/api/health` as the healthcheck. Supply `DATABASE_URL` and `ADMIN_PASSWORD` privately. The deployed service uses a Render secret file named `kuon.env` containing these values; the server loads `/etc/secrets/kuon.env` automatically. Local copies remain in ignored `.render/` files with restricted permissions.
+The `render.yaml` Blueprint selects the Free compute plan, one Docker instance in Frankfurt, and `/api/health` as the healthcheck. Supply `STORAGE_API_ORIGIN`, `STORAGE_API_TOKEN`, and `ADMIN_PASSWORD` privately. The deployed service uses a Render secret file named `kuon.env` containing these values; the server loads `/etc/secrets/kuon.env` automatically. Local copies remain in ignored `.render/` files with restricted permissions.
 
 The health endpoint reports application readiness without querying the database on every host probe, allowing the free database to sleep when there are no visitors. Bookings and menu changes remain in PostgreSQL when Render sleeps or restarts. Admin sessions expire after eight hours and reset on backend restarts.
 
@@ -17,7 +18,7 @@ The health endpoint reports application readiness without querying the database 
 
 Reuse the existing project linked in the ignored `.netlify/state.json`; do not create a duplicate. Set `API_ORIGIN` to the actual Render HTTPS origin without `/api`. `netlify.toml` builds using `npm run build:netlify` and publishes `dist`. The build writes API proxy rules before the React fallback in `dist/_redirects`, so direct page links and refreshes work.
 
-The `@netlify/database` dependency enables database provisioning and hosted migration processing. The backend connection string is read privately from the Netlify project database and supplied only to Render. Neither it nor the admin password is bundled into the frontend.
+The `@netlify/database` dependency enables database provisioning and hosted migration processing. The hosted database connection is resolved only inside the Netlify Function. The Netlify management API exposes a read-only database connection, so it is not used for backend writes. Render and the storage function share `STORAGE_API_TOKEN`, set privately in both services. The admin password is present only on Render. No credential is bundled into the frontend.
 
 The frontend calls its own `/api` paths, which Netlify proxies to Render. No browser CORS configuration is required.
 

@@ -59,7 +59,7 @@ export async function createApp({dbPath=process.env.DB_PATH||resolve('data','kuo
  return {app,db:store.db,store};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- if(process.env.RENDER&&!process.env.DATABASE_URL)throw new Error('Set DATABASE_URL to the hosted PostgreSQL database before starting KUON on Render.');
+ if(process.env.RENDER&&!process.env.DATABASE_URL&&!(process.env.STORAGE_API_ORIGIN&&process.env.STORAGE_API_TOKEN))throw new Error('Configure hosted database access before starting KUON on Render.');
  if(process.env.NODE_ENV==='production'&&!process.env.ADMIN_PASSWORD)throw new Error('Set ADMIN_PASSWORD before starting KUON in production.');
  const {app,store}=await createApp();
  const server=app.listen(process.env.PORT||3001,'0.0.0.0',()=>console.log('KUON backend listening on port '+(process.env.PORT||3001)));

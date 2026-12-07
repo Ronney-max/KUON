@@ -7,7 +7,7 @@ import './responsive.css';
 import StoryPage from './StoryPage.jsx';
 const money=n=>`KSh ${Number(n).toLocaleString()}`;
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Nairobi'});
-async function api(path,options={}){const token=sessionStorage.getItem('kuon-token');const response=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`} :{}),...options.headers}});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to complete your request.');return data;}
+async function api(path,options={}){const token=sessionStorage.getItem('kuon-token');const response=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`} :{}),...options.headers}});if(!response.headers.get('content-type')?.includes('application/json'))throw new Error('Our kitchen is waking up. Please try again in a moment.');const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to complete your request.');return data;}
 const routes = {home:'/',story:'/our-story',menu:'/menu',wine:'/wine-and-dine',merch:'/merchandise',bookings:'/bookings',admin:'/admin'};
 const pageNames = {home:'Welcome',story:'Our story',menu:'The menu',wine:'Wine & dine',merch:'Merchandise',bookings:'Book a table',admin:'Administration',missing:'Page not found'};
 const pageThemeColors={home:'#3C2A1E',story:'#303721',menu:'#63371F',wine:'#2C2018',merch:'#4F4A32',bookings:'#6C5D49',admin:'#3C2A1E'};

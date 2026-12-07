@@ -2,13 +2,15 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import pg from 'pg';
+import {createRemoteStore} from './remote-store.js';
 const validTable = table => { if (!['items','bookings'].includes(table)) throw new Error('Invalid table'); return table; };
 
-export async function openStore({databaseUrl,dbPath}) {
+export async function openStore({databaseUrl,dbPath,storageOrigin=process.env.STORAGE_API_ORIGIN,storageToken=process.env.STORAGE_API_TOKEN}) {
+ if(storageOrigin&&storageToken)return createRemoteStore({origin:storageOrigin,token:storageToken});
  if(databaseUrl){
   const pool=new pg.Pool({connectionString:databaseUrl,max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:15000});
   // Hosted schema changes are applied through the committed Netlify migration.
-  await pool.query('SELECT 1 FROM kuon_meta LIMIT 1');
+  try{await pool.query('SELECT 1 FROM kuon_meta LIMIT 1')}catch(error){await pool.end();throw error}
   return {
    db:pool,
    async initialize(seed){const client=await pool.connect();try{await client.query('BEGIN');const marker=await client.query("INSERT INTO kuon_meta (key) VALUES ('seeded') ON CONFLICT DO NOTHING RETURNING key");if(marker.rowCount)for(const item of seed)await client.query('INSERT INTO items (id,data) VALUES ($1,$2) ON CONFLICT DO NOTHING',[item.id,JSON.stringify(item)]);await client.query('COMMIT')}catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}},
