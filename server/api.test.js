@@ -5,6 +5,8 @@ test('menu, protected administration, persistent mutations and booking lifecycle
  const {app,db}=createApp({dbPath:':memory:',password:'test-only-secret'});const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base=`http://127.0.0.1:${server.address().port}/api`;
  const request=async(path,body,token,method=body?'POST':'GET')=>{const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()}};
  try{
+  const health=await request('/health');assert.equal(health.status,200);assert.equal(health.data.status,'ok');
+  const healthHeaders=await fetch(base+'/health');assert.equal(healthHeaders.headers.get('cache-control'),'no-store');
   assert.equal((await request('/admin/items')).status,401);
   assert.equal((await request('/admin/login',{password:'incorrect'})).status,401);
   const {data:{token}}=await request('/admin/login',{password:'test-only-secret'});assert.ok(token);

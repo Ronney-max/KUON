@@ -7,7 +7,8 @@
     "dev": "concurrently -k \"node --env-file-if-exists=.env --watch server/index.js\" \"vite --host 0.0.0.0\"",
     "build": "vite build",
     "start": "node --env-file-if-exists=.env server/index.js",
-    "test": "node --test server/api.test.js"
+    "test": "node --test server/*.test.js",
+    "build:netlify": "node --env-file-if-exists=.env scripts/build-netlify.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -19,5 +20,8 @@
     "lucide-react": "^0.468.0",
     "concurrently": "^9.1.0"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "engines": {
+    "node": ">=24 <25"
+  }
 }

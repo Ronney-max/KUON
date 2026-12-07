@@ -41,3 +41,7 @@ npm run build
 ```
 
 This project is designed for a Node host with persistent disk. A static-only deployment will not run the booking or admin backend.
+
+## Railway + Netlify deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Railway uses the root Dockerfile, Node 24, a persistent volume, and `/api/health`. Netlify uses `netlify.toml` and the `API_ORIGIN` build variable to proxy API calls to Railway. Keep the admin password only in Railway Variables.

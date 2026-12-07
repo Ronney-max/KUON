@@ -1,22 +1,26 @@
 import express from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { seed } from './seed.js';
 
-export function createApp({ dbPath = process.env.DB_PATH || 'data/kuon.sqlite', password = process.env.ADMIN_PASSWORD } = {}) {
+export function createApp({ dbPath = process.env.DB_PATH || resolve(process.env.RAILWAY_VOLUME_MOUNT_PATH || 'data', 'kuon.sqlite'), password = process.env.ADMIN_PASSWORD } = {}) {
  if (dbPath !== ':memory:') mkdirSync(resolve(dbPath, '..'), {recursive:true});
  const db = new DatabaseSync(dbPath);
+ db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
  db.exec(`CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS bookings (id TEXT PRIMARY KEY, data TEXT NOT NULL);`);
  if (!db.prepare('SELECT count(*) AS n FROM items').get().n) {
   const insert=db.prepare('INSERT INTO items VALUES (?,?)'); seed.forEach(i=>insert.run(i.id,JSON.stringify(i)));
  }
  const app=express(), sessions=new Map(), attempts=new Map();
  app.disable('x-powered-by');
+ if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
  app.use(express.json({limit:'100kb'}));
  app.use((req,res,next)=>{res.set('X-Content-Type-Options','nosniff');res.set('Referrer-Policy','same-origin');next()});
+ app.use('/api',(req,res,next)=>{res.set('Cache-Control','no-store');next()});
+ app.get('/api/health',(req,res)=>{db.prepare('SELECT 1').get();res.json({status:'ok'})});
  const all=table=>db.prepare(`SELECT data FROM ${table}`).all().map(r=>JSON.parse(r.data));
  const auth=(req,res,next)=>{const token=req.headers.authorization?.replace('Bearer ','');if(!token || !sessions.has(token) || sessions.get(token)<Date.now())return res.status(401).json({error:'Please sign in to continue.'});next()};
  app.get('/api/items',(req,res)=>res.json(all('items').filter(i=>i.available)));
@@ -54,8 +58,20 @@ export function createApp({ dbPath = process.env.DB_PATH || 'data/kuon.sqlite', 
   const row=db.prepare('SELECT data FROM bookings WHERE id=?').get(req.params.id);if(!row)return res.status(404).json({error:'Booking not found.'});const booking={...JSON.parse(row.data),status:req.body.status};db.prepare('UPDATE bookings SET data=? WHERE id=?').run(JSON.stringify(booking),req.params.id);res.json(booking);
  });
  app.use('/api',(req,res)=>res.status(404).json({error:'Endpoint not found.'}));
- app.use(express.static(resolve('dist')));app.get('/{*path}',(req,res)=>res.sendFile(resolve('dist/index.html')));
+ if (existsSync(resolve('dist/index.html'))) {
+  app.use(express.static(resolve('dist')));app.get('/{*path}',(req,res)=>res.sendFile(resolve('dist/index.html')));
+ } else {
+  app.get('/',(req,res)=>res.json({service:'KUON API',status:'ok'}));
+  app.use((req,res)=>res.status(404).json({error:'Endpoint not found.'}));
+ }
  app.use((err,req,res,next)=>res.status(500).json({error:'Something went wrong. Please try again.'}));
  return {app,db};
 }
-if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){const {app}=createApp();app.listen(process.env.PORT||3001,()=>console.log('KUON backend listening on http://localhost:'+(process.env.PORT||3001)));}
+if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ if (process.env.RAILWAY_ENVIRONMENT_ID && !process.env.RAILWAY_VOLUME_MOUNT_PATH) throw new Error('Attach a persistent Railway volume before starting KUON.');
+ if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) throw new Error('Set ADMIN_PASSWORD before starting KUON in production.');
+ const {app,db}=createApp();
+ const server=app.listen(process.env.PORT||3001,'0.0.0.0',()=>console.log('KUON backend listening on port '+(process.env.PORT||3001)));
+ const shutdown=()=>{server.close(()=>{db.close();process.exit(0)});setTimeout(()=>process.exit(1),10000).unref()};
+ process.once('SIGTERM',shutdown);process.once('SIGINT',shutdown);
+}
