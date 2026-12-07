@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { seed } from './seed.js';
 
-export function createApp({ dbPath = process.env.DB_PATH || resolve(process.env.RAILWAY_VOLUME_MOUNT_PATH || 'data', 'kuon.sqlite'), password = process.env.ADMIN_PASSWORD } = {}) {
+export function createApp({ dbPath = process.env.DB_PATH || resolve('data', 'kuon.sqlite'), password = process.env.ADMIN_PASSWORD } = {}) {
  if (dbPath !== ':memory:') mkdirSync(resolve(dbPath, '..'), {recursive:true});
  const db = new DatabaseSync(dbPath);
  db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
@@ -68,7 +68,7 @@ export function createApp({ dbPath = process.env.DB_PATH || resolve(process.env.
  return {app,db};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- if (process.env.RAILWAY_ENVIRONMENT_ID && !process.env.RAILWAY_VOLUME_MOUNT_PATH) throw new Error('Attach a persistent Railway volume before starting KUON.');
+ if (process.env.RENDER && !process.env.DB_PATH) throw new Error('Set DB_PATH to a file on the persistent Render disk before starting KUON.');
  if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) throw new Error('Set ADMIN_PASSWORD before starting KUON in production.');
  const {app,db}=createApp();
  const server=app.listen(process.env.PORT||3001,'0.0.0.0',()=>console.log('KUON backend listening on port '+(process.env.PORT||3001)));

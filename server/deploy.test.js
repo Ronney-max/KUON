@@ -13,7 +13,7 @@ test('Netlify proxies API paths before falling back to the React app',()=>{
  }
 });
 
-test('Railway-style file storage survives application restarts',()=>{
+test('Render-style file storage survives application restarts',()=>{
  const directory=mkdtempSync(join(tmpdir(),'kuon-persistence-'));
  let db;
  try{

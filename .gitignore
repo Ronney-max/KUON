@@ -8,3 +8,5 @@ data/
 !.env.example
 .netlify/
 .railway/
+
+.render/

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: kuon-api
+    runtime: docker
+    repo: https://github.com/Ronney-max/KUON
+    branch: main
+    region: frankfurt
+    plan: 0.5c-512mb
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    disk:
+      name: kuon-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /data/kuon.sqlite
+      - key: ADMIN_PASSWORD
+        sync: false
