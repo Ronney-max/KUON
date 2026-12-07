@@ -1,0 +1,166 @@
+/* Fluid layouts, touch controls and safe areas for phones and tablets. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0}
+.visitor-site,.admin-shell,.admin-main,.admin-login{width:100%;min-width:0}
+.visitor-site :is(.hero-copy,.hero-image,.section-heading>*,.food-card,.food-title>*,.wine-card>*,.merch-card,.merch-intro,.directory-grid>a,.booking-page>*,.chef-story-intro>*,.chef-story-chapter>*,.footer-top>*,.cart-row>div),.admin-shell :is(article,article>div,.section-heading>*,label){min-width:0}
+.visitor-site :is(h1,h2,h3,p,a,small,figcaption),.admin-shell :is(h1,h2,h3,p,a,small){overflow-wrap:anywhere}
+.visitor-site :is(.header,.announcement,footer){padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
+.visitor-site footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.visitor-site :is(button,.button,.nav a),.admin-shell button,.admin-login button{touch-action:manipulation}
+.visitor-site :is(.bag-button,.mobile-button,.food-photo>button,.merch-card>div>button,.quantity button,.close){min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.visitor-site :is(.text-link,.nav a,.tabs button,.button){min-height:44px}
+.visitor-site .form :is(input,select,textarea),.theme-admin .form :is(input,select,textarea),.booking-list select{font-size:1rem;min-width:0;max-width:100%;min-height:46px}
+.visitor-site .form .checkbox input,.theme-admin .form .checkbox input{min-height:0;width:20px;height:20px;flex-shrink:0}
+.visitor-site .form label,.theme-admin .form label{min-width:0}
+.visitor-site .header .nav{top:100%;max-height:70vh;max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.visitor-site .header .mobile-button{display:none}
+.visitor-site .hero-actions{flex-wrap:wrap}
+.visitor-site .merch-section{grid-template-columns:repeat(3,minmax(0,1fr))}
+.visitor-site .food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.visitor-site .wine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.visitor-site .chef-story-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.visitor-site .chef-story-chapter{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.modal-backdrop{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
+.modal{max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overscroll-behavior:contain;scrollbar-gutter:stable;overflow-wrap:anywhere}
+.modal .close{width:44px;height:44px;right:10px;top:10px}
+@media(max-width:1050px){
+ .visitor-site .header{height:80px;padding-left:max(4%,env(safe-area-inset-left));padding-right:max(4%,env(safe-area-inset-right));gap:12px}
+ .visitor-site .header .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--page-surface);padding:18px 5%;border-bottom:1px solid var(--page-border);z-index:35;box-shadow:0 12px 24px #0002}
+ .visitor-site .header .nav.open{display:flex;flex-direction:column;gap:6px}
+ .visitor-site .header .nav a{display:flex;align-items:center;font-size:1rem;padding:10px 4px}
+ .visitor-site .header .mobile-button{display:inline-flex;border:0;background:none;flex-shrink:0}
+ .visitor-site .header .nav-actions{gap:10px}
+ .visitor-site .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visitor-site .menu-toolbar{flex-direction:column;align-items:flex-start;gap:18px}
+ .visitor-site .merch-section{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visitor-site .merch-intro{grid-column:1/-1}
+ .visitor-site .wine-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:90px}
+ .visitor-site .header{height:76px;padding-inline:12px;gap:8px}
+ .visitor-site .header .brand{width:88px;height:48px;min-width:0}
+ .visitor-site .header .nav-actions{gap:5px;flex-shrink:0}
+ .visitor-site .header .button.small{font-size:.875rem;min-height:44px;padding:10px 12px;gap:0;white-space:nowrap}
+ .visitor-site .header .button.small>svg{display:none}
+ .visitor-site .announcement{overflow-wrap:anywhere;letter-spacing:.4px}
+ .visitor-site .brand-masthead{height:clamp(150px,40vw,260px)}
+ .visitor-site .brand-masthead.compact{height:clamp(140px,35vw,220px)}
+ .visitor-site .hero{min-height:0}
+ .visitor-site .hero-copy{padding:35px 7% 30px}
+ .visitor-site .hero h1{font-size:clamp(2.25rem,10.5vw,3.65rem);letter-spacing:-1.5px}
+ .visitor-site .hero-note{margin-top:28px;gap:10px;align-items:flex-start}
+ .visitor-site .hero-note .line{flex-shrink:0;margin-top:10px}
+ .visitor-site .hero-image{min-height:240px;margin-bottom:45px}
+ .visitor-site .hero-index{font-size:.7rem;bottom:12px}
+ .visitor-site .heritage-photo-caption{left:0;right:auto;text-align:left;top:0}
+ .visitor-site .heritage-photo-caption>span{font-size:.75rem}
+ .visitor-site .heritage-photo-caption>p{font-size:.875rem}
+ .visitor-site .image-label{bottom:0;left:0;max-width:65%}
+ .visitor-site .hero .round-seal{width:72px;height:72px;right:0;bottom:0;letter-spacing:.8px}
+ .visitor-site .hero .round-seal svg{width:21px;height:21px;margin:5px}
+ .visitor-site .section-heading{align-items:flex-start;gap:20px}
+ .visitor-site :is(.page-directory,.section,.booking-page){margin:14px 3%;padding:32px 5%}
+ .visitor-site .section-heading h2,.visitor-site .merch-intro h2{font-size:clamp(1.8rem,7.8vw,2.4rem)}
+ .visitor-site .food-photo{height:auto;aspect-ratio:4/3}
+ .visitor-site .food-title{gap:9px;align-items:flex-start;flex-direction:column}
+ .visitor-site .food-card>p{font-size:1rem}
+ .visitor-site .food-card .food-title>span{white-space:normal}
+ .visitor-site .wine-card{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+ .visitor-site .wine-card>img{min-height:100%;max-height:none}
+ .visitor-site .wine-card>div{padding:24px 20px}
+ .visitor-site .merch-card>div{height:auto;aspect-ratio:4/5}
+ .visitor-site .chef-story{margin:14px 3%;padding:32px 6%}
+ .visitor-site .chef-story-intro,.visitor-site .chef-story-chapter{grid-template-columns:1fr;gap:28px}
+ .visitor-site .chef-story-portrait{max-width:450px;width:100%;margin-inline:auto}
+ .visitor-site .chef-story h2{font-size:clamp(2.1rem,9vw,3.2rem);letter-spacing:-1px}
+ .visitor-site .chef-story-manifesto{font-size:1rem}
+ .visitor-site .chef-story-chapter h3{max-width:none}
+ .visitor-site .chef-story-chapter h3 em{display:inline}
+ .visitor-site .chef-story-chapter h3 em:before{content:' '}
+ .visitor-site .chef-story-signoff{padding:28px 18px}
+ .visitor-site .booking-page{grid-template-columns:1fr;gap:30px}
+ .visitor-site .booking-page-aside h1{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-1px}
+ .visitor-site .booking-page-form{padding:28px 18px}
+ .visitor-site .booking-page-form h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+ .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .visitor-site .form-row>label{min-width:0}
+ .visitor-site .form-row>label:last-child:nth-child(odd){grid-column:1/-1}
+ .visitor-site .footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 18px}
+ .visitor-site .footer-top>p{min-width:0}
+ .visitor-site .footer-top>a,.visitor-site .footer-top>button{min-height:44px;font-size:.875rem;white-space:normal;text-align:left}
+ .visitor-site .footer-bottom{gap:18px;line-height:1.8}
+ .visitor-site .footer-bottom>a,.visitor-site .footer-bottom>button{min-height:44px;display:flex;align-items:center}
+ .admin-shell>aside{padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+ .admin-shell aside nav{display:flex;flex-wrap:wrap;overflow:visible;gap:6px}
+ .admin-shell aside nav button{min-height:44px;flex:1 1 95px;font-size:.875rem;padding:10px}
+ .admin-shell aside>button{min-height:44px;font-size:.8125rem}
+ .admin-main{padding:28px 5%;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+ .admin-main h1{font-size:clamp(1.8rem,7.5vw,2.4rem);overflow-wrap:anywhere}
+ .admin-main .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-items article{display:grid;grid-template-columns:60px minmax(0,1fr) 44px 44px;gap:8px}
+ .admin-items article>button{min-width:44px;min-height:44px;padding:8px}
+ .admin-items article img{width:60px;height:70px}
+ .booking-list article{padding:20px;min-width:0}
+ .booking-list article>a,.booking-list article p{overflow-wrap:anywhere}
+ .booking-list article>label{min-width:130px;max-width:100%}
+ .admin-login{padding:30px 6%;max-width:470px}
+ .admin-login>img{max-width:100%}
+}
+@media(max-width:600px){
+ .visitor-site .food-grid,.visitor-site .merch-section,.visitor-site .directory-grid{grid-template-columns:1fr}
+ .visitor-site .food-photo{aspect-ratio:4/3;height:auto}
+ .visitor-site .food-title{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:9px 16px}
+ .visitor-site .food-title h3{font-size:1.5rem}
+ .visitor-site .special-badge{font-size:.75rem;padding:7px 10px;left:12px;top:12px}
+ .visitor-site .merch-card>div{aspect-ratio:1;max-height:430px}
+ .visitor-site .wine-card{grid-template-columns:1fr}
+ .visitor-site .wine-card>img{height:auto;aspect-ratio:4/3;min-height:0;width:100%;object-fit:cover}
+ .visitor-site .wine-card>div{padding:25px}
+ .visitor-site .directory-grid{gap:14px}
+ .visitor-site .directory-grid>a{padding:24px}
+ .form-row{grid-template-columns:minmax(0,1fr)}
+ .form-row>label{grid-column:auto!important}
+ .modal{padding:58px 20px 26px;width:100%}
+ .modal h2{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+ .modal .form :is(input,select,textarea){font-size:1rem}
+ .modal .detail-image{height:auto;aspect-ratio:4/3}
+ .modal .cart-row{gap:14px}.modal .cart-row>img{width:65px;height:80px;flex-shrink:0}
+ .modal .cart-row h3{font-size:1.2rem}.modal .quantity button{width:44px;height:44px}
+ .modal .cart-total{flex-wrap:wrap;gap:12px}
+ .admin-items article{grid-template-columns:60px minmax(0,1fr) 44px;align-items:center}
+ .admin-items article>img{grid-column:1;grid-row:1/3}
+ .admin-items article>div{grid-column:2;grid-row:1/3}
+ .admin-items article>button{grid-column:3}
+ .admin-items article h3{font-size:1.15rem}
+ .admin-main .section-heading>.button{max-width:100%;white-space:normal}
+ .booking-list article{display:flex;flex-direction:column;align-items:stretch}
+ .booking-list article>label{width:100%}
+}
+@media(max-width:360px){
+ .visitor-site .header{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;height:auto;min-height:76px;gap:8px;padding:10px 12px}
+ .visitor-site .header .brand{grid-column:1;grid-row:1;width:86px}
+ .visitor-site .header .nav-actions{display:contents}
+ .visitor-site .header .bag-button{grid-column:2;grid-row:1}
+ .visitor-site .header .mobile-button{grid-column:3;grid-row:1}
+ .visitor-site .header .button.small{grid-column:1/-1;grid-row:2;width:100%;font-size:.875rem}
+ .visitor-site .header .nav{max-height:calc(100svh - 140px)}
+ .visitor-site .values-strip{grid-template-columns:1fr;gap:16px}
+ .visitor-site .footer-top{grid-template-columns:1fr}
+ .visitor-site .hero-actions{align-items:stretch;flex-direction:column}
+ .visitor-site .hero-actions>.button{width:100%}
+ .visitor-site .hero-actions>.text-link{align-self:flex-start}
+ .visitor-site .hero h1{font-size:clamp(1.9rem,10vw,2.35rem)}
+ .visitor-site .hero-note{font-size:.6875rem}
+ .visitor-site .hero .round-seal{display:none}
+ .visitor-site .image-label{max-width:100%}
+ .visitor-site .chef-story-signoff>p{font-size:1.3rem}
+ .admin-main .stats{grid-template-columns:1fr}
+ .admin-shell aside .brand{width:90px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .visitor-site .brand-masthead,.visitor-site .brand-masthead.compact{height:150px}
+ .visitor-site .header{position:relative}
+ .visitor-site .header .nav{max-height:65svh}
+ .modal{max-height:calc(100dvh - 20px)}
+}

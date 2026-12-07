@@ -22,7 +22,7 @@ Express serves both the compiled website and API on port 3001. Use HTTPS through
 
 ## Features
 
-- Page-specific earth-tone themes from the supplied sand, taupe, khaki, olive, terracotta and espresso palette, with the original KUON logo recoloured for cohesive banners. Home uses espresso/sand; Our Story olive/khaki; Menu terracotta/sand; Wine & Dine espresso/taupe; Merchandise khaki/olive; Bookings taupe/espresso. Theme styles live in `src/themes.css`.
+- Page-specific earth-tone themes from the supplied sand, taupe, khaki, olive, terracotta and espresso palette, with the original KUON logo recoloured for cohesive banners. Home uses espresso/sand; Our Story olive/khaki; Menu terracotta/sand; Wine & Dine espresso/taupe; Merchandise khaki/olive; Bookings taupe/espresso. Theme styles live in `src/themes.css`. Phone and tablet overrides live in `src/responsive.css`, covering compact navigation, stacked cards/forms, portrait and landscape layouts, safe areas, and 44px touch targets.
 - Independent Home, Our Story (`/our-story`), Menu (`/menu`), Wine & Dine (`/wine-and-dine`), Merchandise (`/merchandise`) and Bookings (`/bookings`) pages. Navigation supports browser history, direct links and page transitions.
 - Food categories, chef's specials, wine collection and merchandise column.
 - Locally stored African food photographs with slow crossfades and zooms across the public website; continuous playback and automatic reduced-motion support. Photo credits and CC BY-SA 4.0 license details are available at `/heritage/credits.html`.
