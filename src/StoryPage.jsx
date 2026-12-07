@@ -4,15 +4,15 @@ export default function StoryPage() {
   return (
     <article className="chef-story" id="story" aria-labelledby="chef-story-title">
       <header className="chef-story-intro">
+        <figure className="chef-story-portrait">
+          <img src="/chef-tev-portrait.png" alt="Chef Tev cooking at the stove" width="950" height="950" />
+          <figcaption>Chef Tev <span>THE HEART BEHIND KUON</span></figcaption>
+        </figure>
         <div>
           <p className="chef-story-kicker">THE VISION BEHIND THE FLAVOUR</p>
           <h2 id="chef-story-title">Meet <em>Chef Tev</em></h2>
           <p className="chef-story-role">Award-Winning Chef | Culinary Consultant | Creative Entrepreneur</p>
           <p className="chef-story-manifesto"><strong>Rooted in heritage. Inspired by the world. Defined by creativity.</strong></p>
-        </div>
-        <div className="chef-story-brand">
-          <img src="/chef-tev-brand.jpeg" alt="KUON by Chef Tev" />
-          <span>HERITAGE. IDENTITY. CONNECTION.</span>
         </div>
       </header>
 
