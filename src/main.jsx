@@ -1,6 +1,6 @@
 import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight,ArrowRight, Menu as MenuIcon,X,Plus,Minus,UtensilsCrossed,Wine,ShoppingBag,CalendarDays,Check,Leaf,Flame,LogOut,Pencil,Trash2,Pause,Play} from 'lucide-react';
+import {ArrowUpRight,ArrowRight, Menu as MenuIcon,X,Plus,Minus,UtensilsCrossed,Wine,ShoppingBag,CalendarDays,Check,Leaf,Flame,LogOut,Pencil,Trash2} from 'lucide-react';
 import './style.css';
 const money=n=>`KSh ${Number(n).toLocaleString()}`;
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Nairobi'});
@@ -14,9 +14,7 @@ const heritagePhotos = [
  {src:'/heritage/injera.jpg',label:'Injera · Ethiopia'},
 ];
 function HeritageBackground(){
- const [paused,setPaused]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
- useEffect(()=>{const preference=window.matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setPaused(preference.matches);preference.addEventListener('change',update);return()=>preference.removeEventListener('change',update)},[]);
- return <><div className={'heritage-background'+(paused?' is-paused':'')} aria-hidden="true">{heritagePhotos.map((photo,i)=><div className="heritage-slide" key={photo.src} style={{'--slide-delay':`${-((3-i)%3)*10}s`}}><img src={photo.src} alt="" fetchPriority={i===0?'high':'low'} decoding="async"/></div>)}<div className="heritage-shade"/></div><button className="heritage-motion-control" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Play food background animation':'Pause food background animation'} aria-pressed={paused}>{paused?<Play size={15}/>:<Pause size={15}/>}<span>{paused?'Play background':'Pause background'}</span></button></>;
+ return <div className="heritage-background" aria-hidden="true">{heritagePhotos.map((photo,i)=><div className="heritage-slide" key={photo.src} style={{'--slide-delay':`${-((3-i)%3)*10}s`}}><img src={photo.src} alt="" fetchPriority={i===0?'high':'low'} decoding="async"/></div>)}<div className="heritage-shade"/></div>;
 }
 function App(){
  const [items,setItems]=useState([]),[error,setError]=useState(''),[tab,setTab]=useState('All dishes'),[page,setPage]=useState(currentPage),[modal,setModal]=useState(null),[mobile,setMobile]=useState(false),[cart,setCart]=useState([]);

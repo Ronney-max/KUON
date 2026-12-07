@@ -25,7 +25,7 @@ Express serves both the compiled website and API on port 3001. Use HTTPS through
 - Responsive burgundy, gold and cream visual theme with the supplied KUON image at the top of every visitor page.
 - Independent Home, Our Story (`/our-story`), Menu (`/menu`), Wine & Dine (`/wine-and-dine`), Merchandise (`/merchandise`) and Bookings (`/bookings`) pages. Navigation supports browser history, direct links and page transitions.
 - Food categories, chef's specials, wine collection and merchandise column.
-- Locally stored African food photographs with slow crossfades and zooms across the public website; pause control and automatic reduced-motion support. Photo credits and CC BY-SA 4.0 license details are available at `/heritage/credits.html`.
+- Locally stored African food photographs with slow crossfades and zooms across the public website; continuous playback and automatic reduced-motion support. Photo credits and CC BY-SA 4.0 license details are available at `/heritage/credits.html`.
 - Admin creation, editing, hiding and deletion of food, wine and merchandise; custom categories, photo URLs and KSh prices.
 - Persisted booking requests with validation and admin confirmation/cancellation. Guests receive a reference. Staff must contact guests directly: no email/SMS service is configured.
 - Merchandise bag with quantity controls and booking enquiry handoff; no online payment or order fulfilment is configured.
