@@ -54,4 +54,4 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render Free uses th
 
 ### Guest reviews
 
-Home and Our Story include a star rating and written review form. New reviews are stored as pending; publish, hide or delete them from Admin → Reviews. Only approved reviews are returned by the public API. Reviews use the same durable hosted storage as bookings, with a dedicated database migration. No sample testimonials are shown.
+Home and Our Story include a collapsed review dropdown with guest experiences, a star rating and written review form. Reviews load on first opening the widget. New reviews are stored as pending; publish, hide or delete them from Admin → Reviews. Only approved reviews are returned by the public API. Reviews use the same durable hosted storage as bookings, with a dedicated database migration. No sample testimonials are shown.
