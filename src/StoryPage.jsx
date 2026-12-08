@@ -1,5 +1,5 @@
 import React from 'react';
-import {Flame,Leaf,ChefHat,UtensilsCrossed,Heart,Globe,Soup} from 'lucide-react';
+import {Flame,Leaf,ChefHat,UtensilsCrossed,Heart,Soup} from 'lucide-react';
 import {KitchenMotion} from './FoodWidgets.jsx';
 
 export default function StoryPage({onNavigate}){
@@ -14,7 +14,6 @@ export default function StoryPage({onNavigate}){
 
   <section className="story-rooted" id="story-roots" aria-labelledby="story-roots-title"><div><span className="eyebrow">THE PERSON BEHIND THE PASSION</span><h3 id="story-roots-title">African at heart.<br/><em>Global in perspective.</em></h3></div><div><p>As the founder and creative force behind KUON, he brings a distinctive culinary perspective that celebrates African heritage, embraces global influences and transforms food into meaningful experiences.</p><p>With a multidisciplinary background in luxury hospitality, culinary innovation, executive kitchen leadership and restaurant development, he brings both creative vision and commercial understanding to every project.</p></div></section>
 
-  <div className="story-achievements" aria-label="Career highlights"><div><ChefHat size={27}/><strong>Master of the Craft 2024</strong><p>Winner, South Florida Edition. International recognition for culinary creativity and a commitment to excellence.</p></div><div><Globe size={27}/><strong>Dinners at the Embassy of France</strong><p>Refined culinary experiences delivered within distinguished diplomatic settings.</p></div></div>
 
   <section className="chef-story-chapter story-chapter" id="story-philosophy" aria-labelledby="philosophy-title"><div className="story-chapter-heading"><Flame size={26}/><h3 id="philosophy-title">A culinary philosophy<br/><em>without boundaries.</em></h3></div><div><p>For him, food is more than nourishment. It is an expression of identity, a language of culture and a powerful medium for human connection.</p><p>His culinary philosophy is deeply rooted in African heritage while drawing inspiration from the diversity of global gastronomy. Through contemporary techniques, thoughtful ingredient selection and creative interpretation, familiar flavours become distinctive culinary experiences.</p><p>This approach is not defined by geographical boundaries or conventional expectations, but by curiosity, authenticity and the pursuit of excellence.</p><blockquote>Every dish tells a story.<br/>Every experience has a purpose.<br/>Every detail matters.</blockquote></div></section>
 

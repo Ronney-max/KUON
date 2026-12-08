@@ -13,7 +13,7 @@ export function createStorageHandler({database=getDatabase,token=process.env.STO
   let payload;try{const text=await request.text();if(text.length>100000)return reply({error:'Request too large.'},413);payload=JSON.parse(text)}catch{return reply({error:'Invalid JSON.'},400)}
   if(!payload||!['initialize','all','get','put','remove'].includes(payload.operation))return reply({error:'Invalid storage operation.'},400);
   const {operation,table,id,item}=payload;
-  if(operation!=='initialize'&&!['items','bookings'].includes(table))return reply({error:'Invalid collection.'},400);
+  if(operation!=='initialize'&&!['items','bookings','reviews'].includes(table))return reply({error:'Invalid collection.'},400);
   if(['get','remove'].includes(operation)&&(typeof id!=='string'||id.length>100))return reply({error:'Invalid record ID.'},400);
   if(operation==='put'&&(!item||typeof item!=='object'||typeof item.id!=='string'||item.id.length>100))return reply({error:'Invalid record.'},400);
   let client;

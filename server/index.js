@@ -21,6 +21,26 @@ export async function createApp({dbPath=process.env.DB_PATH||resolve('data','kuo
  const auth=(req,res,next)=>{const token=req.headers.authorization?.replace('Bearer ','');if(!token||!sessions.has(token)||sessions.get(token)<Date.now())return res.status(401).json({error:'Please sign in to continue.'});next()};
  const clean=(s,n=500)=>typeof s==='string'?s.trim().slice(0,n):'';
  app.get('/api/items',async(req,res)=>res.json((await store.all('items')).filter(i=>i.available)));
+ // Reviews are published only after the team approves them.
+ app.get('/api/reviews',async(req,res)=>res.json((await store.all('reviews')).filter(r=>r.status==='approved').reverse().slice(0,30).map(({id,name,rating,comment,createdAt})=>({id,name,rating,comment,createdAt}))));
+ app.post('/api/reviews',async(req,res)=>{
+  const b=req.body||{},name=clean(b.name,80),comment=clean(b.comment,1000),rating=Number(b.rating);
+  if(!name||comment.length<10||!Number.isInteger(rating)||rating<1||rating>5)return res.status(400).json({error:'Add your name, a 1–5 star rating and at least 10 characters about your experience.'});
+  if(b.website)return res.status(400).json({error:'Unable to submit this review.'});
+  const key='review:'+req.ip,previous=attempts.get(key);
+  if(previous?.until>Date.now()&&previous.count>=3)return res.status(429).json({error:'Thank you for sharing. Please try again in an hour.'});
+  const review={id:randomBytes(12).toString('hex'),name,rating,comment,status:'pending',createdAt:new Date().toISOString()};
+  await store.put('reviews',review);
+  const current=previous?.until>Date.now()?previous:{count:0,until:Date.now()+3600000};current.count++;attempts.set(key,current);
+  res.status(201).json({id:review.id,status:review.status});
+ });
+ app.get('/api/admin/reviews',auth,async(req,res)=>res.json((await store.all('reviews')).reverse()));
+ app.patch('/api/admin/reviews/:id',auth,async(req,res)=>{
+  if(!['pending','approved','hidden'].includes(req.body?.status))return res.status(400).json({error:'Invalid review status.'});
+  const current=await store.get('reviews',req.params.id);if(!current)return res.status(404).json({error:'Review not found.'});
+  const review={...current,status:req.body.status};await store.put('reviews',review);res.json(review);
+ });
+ app.delete('/api/admin/reviews/:id',auth,async(req,res)=>{await store.remove('reviews',req.params.id);res.json({ok:true})});
  app.post('/api/admin/login',(req,res)=>{
   if(!password)return res.status(503).json({error:'Set ADMIN_PASSWORD on the server to enable administrator access.'});
   const previous=attempts.get(req.ip);if(previous&&previous.count>=10&&previous.until>Date.now())return res.status(429).json({error:'Too many attempts. Try again in 15 minutes.'});

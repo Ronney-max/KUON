@@ -51,3 +51,7 @@ This project is designed for a Node host with persistent disk. A static-only dep
 ## Render + Netlify deployment
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render Free uses the root Dockerfile, Node 24, and `/api/health`; Netlify provides persistent PostgreSQL within its free allowance. Netlify uses `netlify.toml` and the `API_ORIGIN` build variable to proxy API calls to Render. Keep the admin password only in Render Variables.
+
+### Guest reviews
+
+Home and Our Story include a star rating and written review form. New reviews are stored as pending; publish, hide or delete them from Admin → Reviews. Only approved reviews are returned by the public API. Reviews use the same durable hosted storage as bookings, with a dedicated database migration. No sample testimonials are shown.

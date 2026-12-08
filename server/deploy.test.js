@@ -19,9 +19,11 @@ test('local file storage survives application restarts',async()=>{
  try{
   ({db}=await createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
   db.prepare('INSERT INTO bookings VALUES (?,?)').run('PERSISTENT',JSON.stringify({id:'PERSISTENT',status:'confirmed'}));
+  db.prepare('INSERT INTO reviews VALUES (?,?)').run('REVIEW',JSON.stringify({id:'REVIEW',status:'approved',comment:'A memorable meal.'}));
   db.prepare('UPDATE items SET data=? WHERE id=?').run(JSON.stringify({id:'dish-1',name:'Updated seasonal dish',available:true}),'dish-1');
   db.close();db=null;
   ({db}=await createApp({dbPath:join(directory,'kuon.sqlite'),password:'test-only-secret'}));
+  assert.equal(JSON.parse(db.prepare('SELECT data FROM reviews WHERE id=?').get('REVIEW').data).status,'approved');
   assert.equal(JSON.parse(db.prepare('SELECT data FROM bookings WHERE id=?').get('PERSISTENT').data).status,'confirmed');
   assert.equal(JSON.parse(db.prepare('SELECT data FROM items WHERE id=?').get('dish-1').data).name,'Updated seasonal dish');
  }finally{if(db)db.close();rmSync(directory,{recursive:true,force:true})}

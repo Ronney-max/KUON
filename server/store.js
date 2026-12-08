@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import pg from 'pg';
 import {createRemoteStore} from './remote-store.js';
-const validTable = table => { if (!['items','bookings'].includes(table)) throw new Error('Invalid table'); return table; };
+const validTable = table => { if (!['items','bookings','reviews'].includes(table)) throw new Error('Invalid table'); return table; };
 
 export async function openStore({databaseUrl,dbPath,storageOrigin=process.env.STORAGE_API_ORIGIN,storageToken=process.env.STORAGE_API_TOKEN}) {
  if(storageOrigin&&storageToken)return createRemoteStore({origin:storageOrigin,token:storageToken});
@@ -23,7 +23,7 @@ export async function openStore({databaseUrl,dbPath,storageOrigin=process.env.ST
  }
  if(dbPath!==':memory:')mkdirSync(resolve(dbPath,'..'),{recursive:true});
  const db=new DatabaseSync(dbPath);db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
- db.exec('CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS bookings (id TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kuon_meta (key TEXT PRIMARY KEY);');
+ db.exec('CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS bookings (id TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY,data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kuon_meta (key TEXT PRIMARY KEY);');
  return {
   db,
   async initialize(seed){if(!db.prepare("SELECT key FROM kuon_meta WHERE key='seeded'").get()){db.exec('BEGIN');try{const existing=db.prepare('SELECT count(*) AS n FROM items').get().n;if(!existing){const insert=db.prepare('INSERT INTO items VALUES (?,?)');for(const item of seed)insert.run(item.id,JSON.stringify(item))}db.prepare('INSERT INTO kuon_meta VALUES (?)').run('seeded');db.exec('COMMIT')}catch(error){db.exec('ROLLBACK');throw error}}},
