@@ -215,4 +215,3 @@ h1,h2{font-weight:500}
 .visitor-site :is(.button,.nav a,.tabs button){font-weight:600}
 .visitor-site .hero h1{letter-spacing:-.035em;line-height:1.14}
 .visitor-site .food-title h3,.visitor-site .merch-card h3{font-weight:500}
-.visitor-site .photo-credits-link{min-width:44px;justify-content:center;text-decoration:none}
