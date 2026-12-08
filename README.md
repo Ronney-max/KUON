@@ -33,6 +33,12 @@ Express serves both the compiled website and API on port 3001. Use HTTPS through
 
 The seeded menu, wines, merchandise and prices are **sample content**. Replace them with real offerings before public launch. Food imagery uses remote Unsplash URLs and the fonts load from Google Fonts. Replace these with licensed local assets if offline operation is needed. No address, opening hours or contact information has been invented.
 
+## Typography and food interactions
+
+Locally hosted Bricolage Grotesque headings, Caveat handwritten accents, and Nunito body text are defined in `src/fonts.css`; their OFL licenses are included under `public/fonts/`. The full Our Story biography has quick chapter links and less repetition of the chef's name. Home and Menu offer a mood-based dish finder using actual available menu records; Wine & Dine offers matching suggestions from the current wine list.
+
+Food icons move as small coordinated CSS groups. IntersectionObserver pauses them offscreen, one visibility listener pauses motion in hidden tabs, and reduced-motion preferences disable animation. The widgets reuse the page's menu data and add no polling, animation framework, or per-frame JavaScript. Styles live in `src/playful.css`; matching rules are tested in `server/food-inspiration.test.js`.
+
 ## Verify
 
 ```sh

@@ -1,49 +1,29 @@
 import React from 'react';
+import {Flame,Leaf,ChefHat,UtensilsCrossed,Heart,Globe,Soup} from 'lucide-react';
+import {KitchenMotion} from './FoodWidgets.jsx';
 
-export default function StoryPage({onNavigate}) {
-  const follow=(event,page)=>{
-    if(!onNavigate||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();onNavigate(page);
-  };
-  return (
-    <article className="chef-story chef-story-concise" id="story" aria-labelledby="chef-story-title">
-      <header className="chef-story-intro">
-        <figure className="chef-story-portrait">
-          <img src="/chef-tev-portrait.png" alt="Chef Tev cooking at the stove" width="950" height="950" />
-          <figcaption>Chef Tev <span>THE HEART BEHIND KUON</span></figcaption>
-        </figure>
-        <div>
-          <p className="chef-story-kicker">AFRICAN ROOTS. GLOBAL PERSPECTIVE.</p>
-          <h2 id="chef-story-title">Meet <em>Chef Tev</em></h2>
-          <p className="chef-story-role">Kenyan chef · Culinary consultant · Founder of KUON</p>
-          <p className="chef-story-summary">Chef Tevin Gregory Omondi brings African heritage and global inspiration to the table. Through KUON by Chef Tev, he creates thoughtful dining experiences and helps hospitality brands turn distinctive ideas into memorable concepts.</p>
-          <ul className="chef-story-highlights" aria-label="Career highlights">
-            <li><strong>Master of the Craft 2024</strong><span>Winner · South Florida Edition</span></li>
-            <li><strong>Dinners at the Embassy of France</strong><span>Refined dining in diplomatic settings</span></li>
-          </ul>
-        </div>
-      </header>
+export default function StoryPage({onNavigate}){
+ const follow=(event,page)=>{if(!onNavigate||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();onNavigate(page)};
+ return <article className="chef-story chef-story-full" id="story" aria-labelledby="chef-story-title">
+  <header className="chef-story-intro">
+   <figure className="chef-story-portrait"><img src="/chef-tev-portrait.png" alt="Chef Tev cooking at the stove" width="950" height="950"/><figcaption>Chef Tev <span>THE HEART BEHIND KUON</span></figcaption></figure>
+   <div><p className="chef-story-kicker">A LITTLE SOUL. A LOT OF FLAVOUR.</p><h2 id="chef-story-title">Meet <em>Chef Tev</em></h2><p className="chef-story-role">Award-winning chef · Culinary consultant · Creative entrepreneur</p><p className="chef-story-summary">Tevin Gregory Omondi is an award-winning Kenyan chef, culinary consultant and creative entrepreneur redefining the intersection of food, culture and contemporary hospitality.</p><p className="chef-story-manifesto handwritten">Rooted in heritage.<br/>Inspired by the world.<br/>Defined by creativity.</p><KitchenMotion className="story-kitchen-motion"/></div>
+  </header>
 
-      <section className="chef-story-services" aria-labelledby="story-services-title">
-        <p className="chef-story-kicker">BEYOND THE PLATE</p>
-        <h3 id="story-services-title">What we can <em>create together.</em></h3>
-        <div className="chef-story-services-grid">
-          <div><h4>Private dining</h4><p>Bespoke dinners and carefully curated menus for personal celebrations, intimate gatherings and distinguished occasions.</p></div>
-          <div><h4>Culinary consulting</h4><p>Restaurant concepts, menu development and kitchen direction that bring creativity, consistency and commercial understanding together.</p></div>
-          <div><h4>Brand collaborations</h4><p>Food-led experiences and creative partnerships for hospitality brands with a clear identity and a story to tell.</p></div>
-        </div>
-      </section>
+  <nav className="story-tasting-nav" aria-label="Explore the story"><span className="handwritten">A taste of the story</span><a href="#story-roots"><Leaf size={17}/>The roots</a><a href="#story-philosophy"><Flame size={17}/>The flavour</a><a href="#story-beyond"><ChefHat size={17}/>Beyond the plate</a><a href="#story-kuon"><Heart size={17}/>Why KUON</a></nav>
 
-      <section className="chef-story-vision" aria-labelledby="story-vision-title">
-        <h3 id="story-vision-title">Heritage at heart.<br/><em>Imagination on the plate.</em></h3>
-        <div><p>KUON takes its name from the Luo word for ugali—a symbol of nourishment and connection. Our approach pairs familiar African flavours with contemporary techniques and global influences.</p><blockquote>Every dish tells a story.</blockquote></div>
-      </section>
+  <section className="story-rooted" id="story-roots" aria-labelledby="story-roots-title"><div><span className="eyebrow">THE PERSON BEHIND THE PASSION</span><h3 id="story-roots-title">African at heart.<br/><em>Global in perspective.</em></h3></div><div><p>As the founder and creative force behind KUON, he brings a distinctive culinary perspective that celebrates African heritage, embraces global influences and transforms food into meaningful experiences.</p><p>With a multidisciplinary background in luxury hospitality, culinary innovation, executive kitchen leadership and restaurant development, he brings both creative vision and commercial understanding to every project.</p></div></section>
 
-      <section className="chef-story-invitation" aria-labelledby="story-invitation-title">
-        <h3 id="story-invitation-title">Your next experience <em>starts here.</em></h3>
-        <p>A special dinner, a new concept, or a creative collaboration—let’s make it meaningful.</p>
-        <div><a className="button" href="/bookings" onClick={e=>follow(e,'bookings')}>Request a booking</a><a className="text-link" href="/menu" onClick={e=>follow(e,'menu')}>Explore the menu</a></div>
-      </section>
-    </article>
-  );
+  <div className="story-achievements" aria-label="Career highlights"><div><ChefHat size={27}/><strong>Master of the Craft 2024</strong><p>Winner, South Florida Edition. International recognition for culinary creativity and a commitment to excellence.</p></div><div><Globe size={27}/><strong>Dinners at the Embassy of France</strong><p>Refined culinary experiences delivered within distinguished diplomatic settings.</p></div></div>
+
+  <section className="chef-story-chapter story-chapter" id="story-philosophy" aria-labelledby="philosophy-title"><div className="story-chapter-heading"><Flame size={26}/><h3 id="philosophy-title">A culinary philosophy<br/><em>without boundaries.</em></h3></div><div><p>For him, food is more than nourishment. It is an expression of identity, a language of culture and a powerful medium for human connection.</p><p>His culinary philosophy is deeply rooted in African heritage while drawing inspiration from the diversity of global gastronomy. Through contemporary techniques, thoughtful ingredient selection and creative interpretation, familiar flavours become distinctive culinary experiences.</p><p>This approach is not defined by geographical boundaries or conventional expectations, but by curiosity, authenticity and the pursuit of excellence.</p><blockquote>Every dish tells a story.<br/>Every experience has a purpose.<br/>Every detail matters.</blockquote></div></section>
+
+  <section className="chef-story-chapter story-chapter" id="story-beyond" aria-labelledby="beyond-title"><div className="story-chapter-heading"><UtensilsCrossed size={26}/><h3 id="beyond-title">Beyond <em>the plate.</em></h3></div><div><p>The work extends beyond the kitchen into the business, strategy and creative direction of hospitality.</p><p>As a culinary consultant, he partners with individuals, entrepreneurs, restaurants and hospitality brands to develop distinctive concepts, elevate dining experiences and build commercially sustainable culinary operations.</p><p>His approach combines artistic expression with strategic thinking, ensuring that creativity is supported by functionality, consistency and a clear sense of identity.</p><p>From bespoke private dining and diplomatic engagements to restaurant development and culinary brand collaborations, every partnership receives a personalised and considered approach.</p><div className="story-service-chips" aria-label="Services"><span><Soup size={18}/>Private dining</span><span><ChefHat size={18}/>Culinary consulting</span><span><Heart size={18}/>Brand collaborations</span></div></div></section>
+
+  <section className="chef-story-chapter story-chapter" id="story-kuon" aria-labelledby="kuon-vision-title"><div className="story-chapter-heading"><Leaf size={26}/><h3 id="kuon-vision-title">The vision <em>behind KUON.</em></h3></div><div><p>Derived from the Luo word for ugali, KUON embodies heritage, identity, nourishment and connection.</p><p>More than a culinary brand, it is a creative platform where African heritage meets global imagination.</p><p>Built on the belief that African gastronomy deserves a prominent place within the global culinary conversation, KUON explores the possibilities of contemporary dining through innovation, storytelling and cultural expression.</p><p>Through curated experiences, strategic hospitality partnerships and creative collaborations, he is building a brand that transcends the traditional boundaries of the kitchen.</p></div></section>
+
+  <section className="chef-story-chapter story-chapter" aria-labelledby="connections-title"><div className="story-chapter-heading"><Heart size={26}/><h3 id="connections-title">Creating experiences.<br/>Building concepts.<br/><em>Inspiring connections.</em></h3></div><div><p>Whether curating an exclusive dining experience, developing an ambitious hospitality concept or collaborating with brands that value creativity and authenticity, he brings a distinctive vision, professional expertise and an unwavering commitment to quality.</p><p>His mission is simple: to create experiences that are as meaningful as they are memorable.</p></div></section>
+
+  <section className="chef-story-invitation" aria-labelledby="story-invitation-title"><KitchenMotion/><h3 id="story-invitation-title">African at heart. Global in perspective.<br/><em>Limitless in creativity.</em></h3><p>Pull up a chair. Let’s make your next experience one to remember.</p><div><a className="button" href="/bookings" onClick={e=>follow(e,'bookings')}>Request a booking</a><a className="text-link" href="/menu" onClick={e=>follow(e,'menu')}>Explore the menu</a></div></section>
+ </article>;
 }

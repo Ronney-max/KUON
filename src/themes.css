@@ -116,7 +116,7 @@
 .visitor-site .chef-story-intro{grid-template-columns:1fr 1.15fr;gap:55px}
 .chef-story-portrait{margin:0;background:var(--page-masthead);border:1px solid var(--page-border);overflow:hidden}
 .chef-story-portrait>img{display:block;position:static;width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:none;transform:none}
-.chef-story-portrait>figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 20px;color:var(--sand);font:1.3rem 'Fraunces',Georgia,serif}
+.chef-story-portrait>figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 20px;color:var(--sand);font:1.3rem 'Bricolage Grotesque',Georgia,serif}
 .chef-story-portrait figcaption>span{font:.75rem/1.6 'Nunito',sans-serif;letter-spacing:1px}
 @media(max-width:900px){.visitor-site .chef-story-intro{gap:30px;grid-template-columns:1fr 1.1fr}}
 @media(max-width:650px){.visitor-site .chef-story-intro{grid-template-columns:1fr;gap:28px}.chef-story-portrait{width:100%;max-width:450px;margin-inline:auto}.chef-story-portrait>figcaption{padding:15px}}
