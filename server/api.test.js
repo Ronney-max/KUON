@@ -16,8 +16,12 @@ test('menu, protected administration, persistent mutations and booking lifecycle
   await request('/admin/items',{...added.data,available:false},token);assert.ok(!(await request('/items')).data.find(i=>i.id===added.data.id));
   assert.equal((await request('/admin/items',{...item,price:-3},token)).status,400);
   assert.equal((await request('/bookings',{name:'Invalid'})).status,400);
-  const booking=await request('/bookings',{name:'Test Guest',email:'guest@example.com',phone:'+254712345678',date:'2099-01-01',time:'19:00',guests:2,notes:'No nuts'});assert.equal(booking.status,201);assert.equal(booking.data.status,'pending');
-  const list=await request('/admin/bookings',null,token);assert.equal(list.data[0].notes,'No nuts');
+  const preference={itemId:'dish-1',name:'Untrusted name',unitPrice:1,quantity:2,preparation:'Grilled',spice:'Mild',doneness:'Medium',sides:'Ugali, sauce on the side',allergies:'No nuts',notes:'Less salt'};
+  const bookingBody={name:'Test Guest',email:'guest@example.com',phone:'+254712345678',date:'2099-01-01',time:'19:00',guests:2};
+  assert.equal((await request('/bookings',{...bookingBody,foodPreferences:[{...preference,itemId:'missing'}]})).status,400);
+  assert.equal((await request('/bookings',{...bookingBody,foodPreferences:[{...preference,quantity:0}]})).status,400);
+  const booking=await request('/bookings',{name:'Test Guest',email:'guest@example.com',phone:'+254712345678',date:'2099-01-01',time:'19:00',guests:2,notes:'No nuts',foodPreferences:[preference]});assert.equal(booking.status,201);assert.equal(booking.data.status,'pending');
+  const list=await request('/admin/bookings',null,token);assert.equal(list.data[0].notes,'No nuts');assert.equal(list.data[0].foodPreferences[0].name,'Fire-grilled ribeye');assert.equal(list.data[0].foodPreferences[0].unitPrice,3200);assert.equal(list.data[0].foodPreferences[0].sides,'Ugali, sauce on the side');assert.equal(list.data[0].foodPreferences[0].allergies,'No nuts');
   const updated=await request('/admin/bookings/'+booking.data.id,{status:'confirmed'},token,'PATCH');assert.equal(updated.data.status,'confirmed');
   await request('/admin/items/'+added.data.id,null,token,'DELETE');assert.ok(!(await request('/admin/items',null,token)).data.find(i=>i.id===added.data.id));
   await request('/admin/logout',{},token);assert.equal((await request('/admin/items',null,token)).status,401);

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { seed } from './seed.js';
+import {resolveMealPreferences} from '../shared/meal-preferences.js';
 import { openStore } from './store.js';
 
 // Render secret files keep credentials out of Git and command arguments.
@@ -63,8 +64,9 @@ export async function createApp({dbPath=process.env.DB_PATH||resolve('data','kuo
  app.post('/api/bookings',async(req,res)=>{
   const b=req.body,date=clean(b.date,10),guests=Number(b.guests),today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Nairobi'});
   if(!clean(b.name,100)||!/^\S+@\S+\.\S+$/.test(b.email||'')||!/^\+?[\d\s()-]{7,25}$/.test(b.phone||'')||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date<today||!['12:00','13:00','14:00','18:00','19:00','20:00','21:00'].includes(b.time)||!Number.isInteger(guests)||guests<1||guests>12)return res.status(400).json({error:'Enter your contact details, a future date, a seating time and 1–12 guests.'});
+  let foodPreferences;try{foodPreferences=resolveMealPreferences(b.foodPreferences, b.foodPreferences?.length?await store.all('items'):[])}catch(error){return res.status(400).json({error:error.message})}
   const pending=(await store.all('bookings')).filter(x=>x.email===b.email&&x.date===date&&x.status!=='cancelled');if(pending.length>=3)return res.status(429).json({error:'You already have booking requests for this day. Please wait for our team to respond.'});
-  const booking={id:randomBytes(5).toString('hex').toUpperCase(),name:clean(b.name,100),email:clean(b.email,200),phone:clean(b.phone,25),date,time:b.time,guests,notes:clean(b.notes),status:'pending',createdAt:new Date().toISOString()};
+  const booking={id:randomBytes(5).toString('hex').toUpperCase(),name:clean(b.name,100),email:clean(b.email,200),phone:clean(b.phone,25),date,time:b.time,guests,notes:clean(b.notes),foodPreferences,status:'pending',createdAt:new Date().toISOString()};
   await store.put('bookings',booking);res.status(201).json({id:booking.id,status:booking.status});
  });
  app.patch('/api/admin/bookings/:id',auth,async(req,res)=>{

@@ -55,3 +55,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render Free uses th
 ### Guest reviews
 
 Home and Our Story include a collapsed review dropdown with guest experiences, a star rating and written review form. Reviews load on first opening the widget. New reviews are stored as pending; publish, hide or delete them from Admin → Reviews. Only approved reviews are returned by the public API. Reviews use the same durable hosted storage as bookings, with a dedicated database migration. No sample testimonials are shown.
+
+### Custom dining preferences
+
+On The Menu, clients choose a dish and use “Make it my way” to request preparation, spice, portions, sides, dietary needs and kitchen notes. Steak dishes also offer doneness. Choices can be edited or removed, stay in session storage across refreshes, and are submitted as structured `foodPreferences` with the table booking. Admin → Bookings displays each request. The server validates dishes against the current menu and snapshots trusted names and base prices. Customisations and final pricing are subject to kitchen confirmation.
