@@ -56,10 +56,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the production setup. Render Free uses th
 
 Home and Our Story include a collapsed review dropdown with guest experiences, a star rating and written review form. Reviews load on first opening the widget. New reviews are stored as pending; publish, hide or delete them from Admin → Reviews. Only approved reviews are returned by the public API. Reviews use the same durable hosted storage as bookings, with a dedicated database migration. No sample testimonials are shown.
 
-### Custom dining preferences
+### Fine dining bookings
 
-On The Menu, clients choose a dish and use “Make it my way” to request preparation, spice, portions, sides, dietary needs and kitchen notes. Steak dishes also offer doneness. Choices can be edited or removed, stay in session storage across refreshes, and are submitted as structured `foodPreferences` with the table booking. Admin → Bookings displays each request. The server validates dishes against the current menu and snapshots trusted names and base prices. Customisations and final pricing are subject to kitchen confirmation.
+`/fine-dining` focuses on the “Save a little time for something special” introduction and the “A seat at our table” booking form. Public food and wine listings are removed. Clients describe occasions, food preferences and dietary needs in the booking notes. Previous food and wine drafts are cleared to avoid sending unseen selections; existing admin booking details remain available. Old `/menu` and `/wine-and-dine` links still open this page.
 
-### Fine dining experience
-
-`/fine-dining` combines the dishes, optional wine selections and an inline table booking form. Old `/menu` and `/wine-and-dine` links resolve to this experience. Wine requests persist across refreshes alongside food customisations and are submitted in `winePreferences`; Admin → Bookings displays both. Availability and trusted names/prices are validated on the server. No fixed tasting menu, pairing package or confirmed reservation is implied.
+The page also includes a collapsible review chat box. Clients can read approved guest experiences and submit a rating and written review for moderation in Admin → Reviews. This is a guest feedback widget, with no live support or automatic human replies implied.
