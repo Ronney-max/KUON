@@ -20,3 +20,18 @@ export function resolveMealPreferences(input,items){
   return {itemId:item.id,name:item.name,unitPrice:item.price,quantity:p.quantity,preparation:p.preparation,spice:p.spice,doneness:isSteak(item)?p.doneness:'',sides:text('sides',150),allergies:text('allergies',300),notes:text('notes',300)};
  });
 }
+
+export function resolveWinePreferences(input,items){
+ if(input===undefined)return [];
+ if(!Array.isArray(input)||input.length>10)throw new Error('Choose up to 10 wines for your experience.');
+ const seen=new Set();
+ return input.map(p=>{
+  if(!p||typeof p!=='object')throw new Error('Invalid wine preference.');
+  const item=items.find(i=>i.id===p.itemId&&i.type==='wine'&&i.available);
+  if(!item)throw new Error('A selected wine is no longer available. Please update your experience.');
+  if(seen.has(item.id))throw new Error('Combine quantities for the same wine.');seen.add(item.id);
+  if(!Number.isInteger(p.quantity)||p.quantity<1||p.quantity>12)throw new Error('Choose 1–12 units per wine.');
+  if(p.notes!==undefined&&(typeof p.notes!=='string'||p.notes.length>300))throw new Error('Keep wine notes within 300 characters.');
+  return {itemId:item.id,name:item.name,unitPrice:item.price,quantity:p.quantity,notes:(p.notes||'').trim()};
+ });
+}
