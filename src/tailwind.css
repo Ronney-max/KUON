@@ -1,0 +1,21 @@
+/* Compile only application sources; no CDN or runtime Tailwind dependency. */
+@import "tailwindcss" source(none);
+@source "./";
+@source "../index.html";
+
+/* These tokens expose the existing KUON design to Tailwind utilities. */
+@theme inline {
+  --color-kuon-sand: #d5c3a3;
+  --color-kuon-taupe: #a89882;
+  --color-kuon-khaki: #8b8361;
+  --color-kuon-olive: #556140;
+  --color-kuon-terracotta: #a65a3a;
+  --color-kuon-espresso: #3c2a1e;
+  --color-surface: var(--page-surface, #efe4d1);
+  --color-ink: var(--page-ink, #3c2a1e);
+  --color-accent: var(--page-accent, #556140);
+  --color-rating: #9a571e;
+  --font-sans: 'Nunito', sans-serif;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-handwritten: 'Caveat', cursive;
+}

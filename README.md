@@ -61,3 +61,9 @@ Home and Our Story include a collapsed review dropdown with guest experiences, a
 `/fine-dining` focuses on the “Save a little time for something special” introduction and the “A seat at our table” booking form. Public food and wine listings are removed. Clients describe occasions, food preferences and dietary needs in the booking notes. Previous food and wine drafts are cleared to avoid sending unseen selections; existing admin booking details remain available. Old `/menu` and `/wine-and-dine` links still open this page.
 
 The page also includes a collapsible review chat box. Clients can read approved guest experiences and submit a rating and written review for moderation in Admin → Reviews. This is a guest feedback widget, with no live support or automatic human replies implied.
+
+### Tailwind CSS
+
+Tailwind CSS v4 is compiled by `@tailwindcss/vite` in `vite.config.js`. `src/tailwind.css` is the single Tailwind entry point and scans the application source and `index.html`. Its `@theme inline` block exposes the KUON palette, per-page surface/ink/accent colours, and the existing Nunito, Bricolage Grotesque and Caveat fonts.
+
+The fine dining booking layout and review widget use responsive Tailwind grid, spacing, overflow and ordering utilities. Submit buttons use Tailwind focus rings and disabled states. Existing CSS retains the detailed branding and animations. Use classes such as `bg-surface text-ink`, `text-kuon-olive`, `font-display` and `font-handwritten` for future components; put complete class names in JSX so the build can detect them. Run `npm run build` to compile production CSS; no Tailwind CDN is needed.
